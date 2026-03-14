@@ -1,0 +1,980 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>杨同江 & 吉文静 · 结婚二十周年</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F2EEE8;
+      --text: #1E1E1E;
+      --accent: #A2794D;
+      --muted: #DED7CC;
+      --dark: #121212;
+      --glass: rgba(255,255,255,0.32);
+      --glass-strong: rgba(255,255,255,0.72);
+      --glass-soft: rgba(255,255,255,0.45);
+      --shadow: 0 20px 60px rgba(0,0,0,0.15);
+      --serif: "Noto Serif SC", serif;
+      --sans: "Noto Sans SC", sans-serif;
+      --hero-bg: url('./images/IMG_0542.JPG');
+      --hero-offset: 0px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: var(--sans); color: var(--text); background: var(--bg); }
+    body { overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Loading */
+    .loader {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: var(--bg); z-index: 9999; transition: opacity 1s ease;
+      font-family: var(--serif); letter-spacing: 2px; font-size: 28px; color: var(--text);
+    }
+    .loader.hidden { opacity: 0; pointer-events: none; }
+
+    /* Progress Bar */
+    .progress {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: var(--accent); z-index: 9998;
+    }
+
+    /* Navbar */
+    .nav {
+      position: fixed; top: 16px; right: 24px; z-index: 100; display: flex; gap: 20px;
+      font-size: 14px; letter-spacing: 1px; text-transform: uppercase; mix-blend-mode: multiply;
+    }
+    .nav a { padding-bottom: 4px; border-bottom: 1px solid transparent; }
+    .nav a:hover { border-bottom-color: var(--accent); }
+
+    section { position: relative; padding: 120px 8vw; }
+
+    /* Hero */
+    .hero { height: 100vh; padding: 0; display: grid; place-items: center; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: var(--hero-bg); background-size: cover; background-position: center;
+      filter: blur(12px) brightness(0.9);
+      transform: scale(1.05);
+    }
+    .hero::before { background-position: center calc(50% + var(--hero-offset)); }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; background: rgba(243,240,234,0.35);
+    }
+    .hero-card {
+      position: relative; z-index: 2; width: min(760px, 86vw); padding: 48px 56px; text-align: center;
+      background: var(--glass); border: 1px solid rgba(255,255,255,0.4);
+      backdrop-filter: blur(18px); box-shadow: var(--shadow); border-radius: 20px;
+      transform-style: preserve-3d;
+      transition: transform 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+    }
+    .hero-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.22);
+      border-color: rgba(162,121,77,0.45);
+    }
+    .hero-title {
+      font-family: var(--serif); font-size: clamp(28px, 4vw, 48px); letter-spacing: 2px; margin: 0 0 12px 0;
+    }
+    .hero-sub { font-size: 16px; letter-spacing: 4px; text-transform: uppercase; color: #444; }
+    .hero-date { margin-top: 10px; font-weight: 500; color: var(--accent); letter-spacing: 3px; }
+    .typing { border-right: 2px solid var(--accent); display: inline-block; padding-right: 4px; }
+
+    .hero-meta {
+      margin-top: 18px; font-size: 14px; color: #555; letter-spacing: 1px;
+    }
+
+    .down-arrow {
+      position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+      font-size: 22px; color: #444; animation: float 2s infinite ease-in-out;
+      z-index: 2; cursor: pointer;
+    }
+    @keyframes float { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -10px); } }
+
+    /* Frosted glass only */
+    .shine { position: relative; }
+
+    .intro-card,
+    .profile-card,
+    .split-card,
+    .quote-card {
+      background: var(--glass-strong);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.6);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .intro-card:hover,
+    .profile-card:hover,
+    .split-card:hover,
+    .quote-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 26px 60px rgba(0,0,0,0.18);
+      border-color: rgba(162,121,77,0.45);
+    }
+
+    /* Numbers */
+    .numbers { background: var(--dark); color: #fff; }
+    .numbers .intro {
+      max-width: 760px; margin: 0 auto 32px auto; text-align: center; font-size: 14px; opacity: 0.85;
+      line-height: 1.9;
+    }
+    .numbers .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .num-card {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+      padding: 28px; border-radius: 16px; text-align: center;
+      transition: transform 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+      backdrop-filter: blur(8px);
+    }
+    .num-card:hover {
+      background: rgba(255,255,255,0.16);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+      transform: translateY(-4px);
+    }
+    .num { font-size: 36px; font-weight: 700; letter-spacing: 2px; }
+    .num-label { margin-top: 8px; font-size: 14px; opacity: 0.9; }
+
+    /* Timeline */
+    .timeline-title { font-family: var(--serif); font-size: clamp(24px, 3vw, 36px); margin-bottom: 40px; }
+    .timeline {
+      position: relative; padding-left: 20px; padding-right: 20px;
+    }
+    .timeline-line {
+      position: absolute; left: 50%; top: 0; width: 2px; height: 100%;
+      background: var(--muted); transform: translateX(-50%);
+    }
+    .timeline-line .progress-line {
+      transform-origin: top; transform: scaleY(0); height: 100%; background: var(--accent);
+    }
+    .timeline-item {
+      position: relative; display: grid; grid-template-columns: 1fr 80px 1fr; gap: 20px; align-items: center;
+      margin: 40px 0; opacity: 0; transition: all 0.7s ease;
+    }
+    .timeline-item.left { transform: translateX(-60px); }
+    .timeline-item.right { transform: translateX(60px); }
+    .timeline-item.show { opacity: 1; transform: translateX(0); }
+    .timeline-item.left .content { grid-column: 1; text-align: right; }
+    .timeline-item.right .content { grid-column: 3; text-align: left; }
+    .timeline-item .year { font-size: 42px; font-weight: 700; color: #3a3a3a; position: relative; will-change: transform; }
+    .timeline-item .year::after { content: ""; position: absolute; bottom: -6px; left: 0; height: 2px; width: 0; background: var(--accent); transition: width 0.4s ease; }
+    .timeline-item:hover .year { color: var(--accent); }
+    .timeline-item:hover .year::after { width: 100%; }
+    .timeline-item .dot {
+      grid-column: 2; width: 16px; height: 16px; border-radius: 50%; background: var(--accent);
+      margin: 0 auto; transform: scale(0);
+    }
+    .timeline-item.show .dot { animation: pop 0.6s ease forwards; }
+    @keyframes pop { 0% { transform: scale(0); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+    .timeline-item .content {
+      display: grid; gap: 10px; align-items: start;
+    }
+    .timeline-item .text { font-size: 14px; line-height: 1.8; }
+    .timeline-item img { width: 100%; border-radius: 12px; box-shadow: var(--shadow); }
+
+    /* Gallery */
+    .gallery-title { font-family: var(--serif); font-size: clamp(24px, 3vw, 36px); margin-bottom: 20px; letter-spacing: 0; transition: letter-spacing 0.6s ease; }
+    .gallery-title.show { letter-spacing: 6px; }
+    .filters { display: flex; gap: 14px; margin-bottom: 24px; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--muted); background: #fff; cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease; font-size: 13px;
+    }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .masonry { column-count: 3; column-gap: 16px; }
+    @media (max-width: 1000px) { .masonry { column-count: 2; } }
+    @media (max-width: 640px) { .masonry { column-count: 1; } }
+
+    .g-item {
+      break-inside: avoid; margin-bottom: 16px; position: relative; overflow: hidden; border-radius: 12px;
+      opacity: 0; transform: translateY(20px); transition: all 0.6s ease;
+    }
+    .g-item.show { opacity: 1; transform: translateY(0); }
+    .g-item img { width: 100%; display: block; transition: transform 0.6s ease, filter 0.6s ease; }
+    .g-item .overlay {
+      position: absolute; inset: 0; background: rgba(162,121,77,0.18); opacity: 0.18;
+      display: flex; align-items: flex-end; padding: 16px; color: #fff; font-weight: 500;
+      transition: opacity 0.5s ease;
+    }
+    .g-item:hover img { transform: scale(1.035); filter: saturate(1.02); }
+    .g-item:hover .overlay { opacity: 0.30; }
+    .g-item.hidden { display: none; }
+    .empty-state { display: none; font-size: 14px; color: #777; padding: 12px 0; }
+    .empty-state.show { display: block; }
+
+    /* Lightbox (subtle) */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.35s ease; z-index: 9997;
+    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+    .lightbox img {
+      max-width: 88vw; max-height: 88vh; border-radius: 14px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+      transform: scale(0.98); opacity: 0; transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .lightbox.open img { transform: scale(1); opacity: 1; }
+    .lb-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      color: #fff; font-size: 28px; cursor: pointer; user-select: none;
+      padding: 8px 12px; background: rgba(0,0,0,0.25); border-radius: 999px;
+    }
+    .lb-prev { left: 24px; }
+    .lb-next { right: 24px; }
+    .lb-close {
+      position: absolute; top: 20px; right: 20px;
+      color: #fff; font-size: 24px; cursor: pointer; user-select: none;
+      padding: 6px 10px; background: rgba(0,0,0,0.25); border-radius: 999px;
+    }
+
+    /* Letter */
+    .letter {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.03) 0,
+        rgba(0,0,0,0.03) 1px,
+        transparent 1px,
+        transparent 28px
+      );
+      border: 1px solid var(--muted);
+      border-radius: 16px;
+      padding: 48px; max-width: 900px; margin: 0 auto; box-shadow: var(--shadow);
+      transform: translateY(40px); opacity: 0; transition: all 0.8s ease;
+    }
+    .letter.show { transform: translateY(0); opacity: 1; }
+    .letter p { line-height: 2; margin: 0 0 16px 0; }
+    .signature { font-family: var(--serif); text-align: right; font-size: 18px; margin-top: 24px; }
+
+    .envelope {
+      width: 120px; height: 80px; margin: 0 auto 20px auto; position: relative;
+    }
+    .envelope .body {
+      position: absolute; inset: 0; border: 2px solid var(--accent); border-radius: 8px; background: rgba(255,255,255,0.6);
+    }
+    .envelope .flap {
+      position: absolute; left: 0; right: 0; top: -1px; height: 50%;
+      background: var(--accent); transform-origin: top; transform: rotateX(0deg); transition: transform 1s ease;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    .letter.show + .envelope .flap { transform: rotateX(180deg); }
+
+    .heart {
+      display: inline-block; margin-left: 6px; width: 12px; height: 12px; background: var(--accent);
+      transform: rotate(45deg); position: relative; animation: pulse 1.5s infinite;
+    }
+    .heart::before, .heart::after {
+      content: ""; position: absolute; width: 12px; height: 12px; background: var(--accent);
+      border-radius: 50%;
+    }
+    .heart::before { left: -6px; top: 0; }
+    .heart::after { top: -6px; left: 0; }
+    @keyframes pulse { 0%,100% { transform: rotate(45deg) scale(1); } 50% { transform: rotate(45deg) scale(1.2); } }
+
+    /* Ending */
+    .ending { background: var(--dark); color: #fff; text-align: center; }
+    .ending h2 {
+      font-family: var(--serif); font-size: clamp(26px, 4vw, 42px);
+      background: linear-gradient(120deg, #C9967A, #F2D4C2); -webkit-background-clip: text; color: transparent;
+      filter: blur(20px); opacity: 0; transition: all 1s ease;
+    }
+    .ending h2.show { filter: blur(0); opacity: 1; }
+    .ending .sign { margin-top: 20px; font-size: 14px; color: #ccc; }
+    #heart-svg { width: 120px; margin: 20px auto; }
+    #heart-path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 2s ease; }
+    .ending.show #heart-path { stroke-dashoffset: 0; }
+
+    /* Back to top */
+    .back-top {
+      position: fixed; bottom: 30px; right: 30px; width: 40px; height: 40px; border-radius: 50%;
+      background: var(--accent); color: #fff; display: grid; place-items: center; cursor: pointer;
+      opacity: 0; pointer-events: none; transition: all 0.4s ease; z-index: 100;
+    }
+    .back-top.show { opacity: 1; pointer-events: auto; }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    /* Responsive tweaks */
+    @media (max-width: 900px) {
+      .timeline-item { grid-template-columns: 1fr; transform: translateY(20px); }
+      .timeline-item.show { transform: translateY(0); }
+      .timeline-item .dot, .timeline-line { display: none; }
+      .timeline-item.left .content, .timeline-item.right .content { text-align: left; grid-column: 1; }
+    }
+
+    /* Intro section */
+    .intro-section { padding-top: 80px; padding-bottom: 80px; }
+    .intro-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;
+      max-width: 1000px; margin: 0 auto;
+    }
+    .intro-card {
+      border-radius: 16px; padding: 28px; box-shadow: var(--shadow);
+    }
+    .intro-card h3 { margin: 0 0 10px 0; font-family: var(--serif); }
+    .intro-card p { margin: 0; line-height: 1.9; font-size: 14px; }
+    .badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .badge { padding: 6px 12px; border-radius: 999px; background: var(--muted); font-size: 12px; }
+
+    /* Story longform */
+    .story-section { background: #fff; border-top: 1px solid var(--muted); border-bottom: 1px solid var(--muted); }
+    .story-wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 26px; }
+    .story-title { font-family: var(--serif); font-size: clamp(24px, 3vw, 36px); }
+    .story-paragraph { line-height: 2; font-size: 15px; color: #333; }
+    .story-highlight {
+      background: var(--glass-soft);
+      padding: 14px 16px; border-radius: 12px; font-size: 14px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.55);
+    }
+    .split {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;
+    }
+    .split-card { border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
+    .split-card h4 { margin: 0 0 8px 0; font-family: var(--serif); }
+    .split-card p { margin: 0; line-height: 1.9; font-size: 14px; }
+
+    /* Family profiles */
+    .profiles { background: var(--bg); }
+    .profile-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;
+      max-width: 980px; margin: 0 auto;
+    }
+    .profile-card {
+      border-radius: 16px; padding: 22px; box-shadow: var(--shadow);
+    }
+    .profile-card h4 { margin: 0 0 6px 0; font-family: var(--serif); }
+    .profile-card .meta { font-size: 12px; color: #666; margin-bottom: 10px; }
+    .profile-card p { margin: 0; line-height: 1.9; font-size: 14px; }
+
+    /* Travel notes */
+    .travel-section { background: #fff; }
+    .travel-grid { max-width: 980px; margin: 0 auto; display: grid; gap: 18px; }
+    .travel-line {
+      padding: 12px 16px; border-left: 3px solid var(--accent);
+      background: var(--glass-soft); border-radius: 10px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.55);
+    }
+    .travel-line b { color: var(--accent); }
+
+    /* Photo strip */
+    .photo-strip { background: var(--bg); }
+    .strip-wrap { max-width: 1100px; margin: 0 auto; }
+    .strip { display: flex; gap: 12px; overflow-x: auto; padding: 10px 4px 6px 4px; }
+    .strip img {
+      height: 180px; border-radius: 12px; object-fit: cover; flex: 0 0 auto; box-shadow: var(--shadow);
+      scroll-snap-align: center;
+    }
+
+    /* Photo wall */
+    .photo-wall { background: #fff; }
+    .wall-wrap { max-width: 1100px; margin: 0 auto; }
+    .wall-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .wall-grid img {
+      width: 100%; height: 160px; object-fit: cover; border-radius: 10px; box-shadow: var(--shadow);
+    }
+
+    /* Quotes */
+    .quotes { background: var(--bg); }
+    .quote-grid { max-width: 980px; margin: 0 auto; display: grid; gap: 18px; }
+    .quote-card {
+      border-radius: 14px; padding: 18px 22px; box-shadow: var(--shadow);
+      font-size: 14px; line-height: 1.9;
+    }
+    .quote-card span { color: #777; font-size: 12px; display: block; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="loader" id="loader">❤ 2006—2026</div>
+  <div class="progress" id="progress"></div>
+
+  <div class="nav">
+    <a href="#story">故事</a>
+    <a href="#gallery">相册</a>
+    <a href="#letter">信件</a>
+  </div>
+
+  <section class="hero" id="hero">
+    <div class="hero-card shine" id="heroCard">
+      <div class="hero-title"><span class="typing" id="typing"></span></div>
+      <div class="hero-sub">二十年 · 一起走过</div>
+      <div class="hero-date">2006 — 2026</div>
+      <div class="hero-meta">相识方式：经朋友介绍相亲认识</div>
+    </div>
+    <div class="down-arrow" id="downArrow">↓</div>
+  </section>
+
+  <section class="intro-section">
+    <div class="intro-grid">
+      <div class="intro-card shine reveal">
+        <h3>故事开始</h3>
+        <p>从一次相亲认识，到一起把日子过成家。没有轰轰烈烈，只有细水长流——这份踏实与默契，成为二十年的底色。</p>
+      </div>
+      <div class="intro-card shine reveal">
+        <h3>我们的家</h3>
+        <p>一个稳稳的家，两种性格的节奏：爸爸沉稳、妈妈热烈，日常里总有热闹与踏实并存的温度。</p>
+        <div class="badges">
+          <span class="badge">杨同江</span>
+          <span class="badge">吉文静</span>
+          <span class="badge">杨晨（大学生）</span>
+          <span class="badge">杨泽希（2019）</span>
+        </div>
+      </div>
+      <div class="intro-card shine reveal">
+        <h3>一起走过</h3>
+        <p>山水、古镇、草原、夜色……每一张照片都是路上的一个点。照片不讲究摆拍，但一翻开，总觉得好看。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="story-section">
+    <div class="story-wrap">
+      <div class="story-title">相识与成家 · 二十年的叙事线</div>
+      <div class="story-paragraph">
+        2005 年，一次朋友牵线的相亲，把两个原本没有交集的人拉到同一张桌前。没有太多铺陈，
+        也没有刻意的浪漫，只是从那一刻开始，生活里多了一个可以信任、可以依靠的人。
+      </div>
+      <div class="story-paragraph">
+        2006 年成婚，家开始有了具体的样子：有人在厨房忙碌，有人负责把灯打开；
+        有人把账记得清清楚楚，有人把家里的气氛撑得热热闹闹。日子很普通，但每一件普通的小事，
+        汇成了二十年里最坚实的部分。
+      </div>
+      <div class="story-highlight">
+        二十年里，“家”不是一句口号，而是两个人在同一个屋檐下反复确认的选择：一起做饭、一起散步、
+        一起旅行、一起把孩子抚养长大。
+      </div>
+      <div class="split">
+        <div class="split-card">
+          <h4>爸爸的节奏</h4>
+          <p>话不多，行动很稳。很多事不需要说明，做出来就是答案。家从来不塌的底气，常常来自他安静的坚持。</p>
+        </div>
+        <div class="split-card">
+          <h4>妈妈的光</h4>
+          <p>话很多，气氛很热。她让生活不乏笑声，让家里总有温度。热闹与烟火气，是她带来的礼物。</p>
+        </div>
+        <div class="split-card">
+          <h4>孩子的成长</h4>
+          <p>大儿子在学习中慢慢成熟，小儿子在笑声里慢慢长大。一个在把远方装进行李，一个在把世界装进眼睛。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="profiles">
+    <div class="story-title" style="max-width:980px;margin:0 auto 20px auto;">家庭人物卡</div>
+    <div class="profile-grid">
+      <div class="profile-card shine reveal">
+        <h4>杨同江</h4>
+        <div class="meta">爸爸 · 稳定感担当</div>
+        <p>不爱说，但做事靠谱。家里最重要的骨架，经常由他默默搭好。无声的踏实，是这二十年里最可靠的基石。</p>
+      </div>
+      <div class="profile-card shine reveal">
+        <h4>吉文静</h4>
+        <div class="meta">妈妈 · 温度与热闹</div>
+        <p>爱笑、爱说、爱生活。家里总有热气腾腾的声音与情绪，她让平凡的日子多了许多值得记住的瞬间。</p>
+      </div>
+      <div class="profile-card shine reveal">
+        <h4>杨晨</h4>
+        <div class="meta">大儿子 · 大学生</div>
+        <p>写下这封信的人，正在把青春写成未来。懂事与幽默并存，是这个家在时间里长出的特别气质。</p>
+      </div>
+      <div class="profile-card shine reveal">
+        <h4>杨泽希</h4>
+        <div class="meta">小儿子 · 2019 年出生</div>
+        <p>把天真带进家的小成员。笑容是他的标配，眼睛里是刚刚开始的世界。家因为他，变得更软、更亮。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="numbers" id="story">
+    <div class="intro">用时间丈量陪伴，用日常积累温柔。二十年不是一个数字，而是把平凡过成了值得纪念的生活。</div>
+    <div class="cards">
+      <div class="num-card shine">
+        <div class="num" data-target="20">0</div>
+        <div class="num-label">年 携手同行</div>
+        <div class="num-label" style="opacity:0.7;">从相识到相守，每一年都算数</div>
+      </div>
+      <div class="num-card shine">
+        <div class="num" data-target="7300">0</div>
+        <div class="num-label">天 相伴相守</div>
+        <div class="num-label" style="opacity:0.7;">柴米油盐，也是一种浪漫</div>
+      </div>
+      <div class="num-card shine">
+        <div class="num" data-target="1">0</div>
+        <div class="num-label">个家 温暖永远</div>
+        <div class="num-label" style="opacity:0.7;">同一个屋檐下，彼此最安心</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="photo-strip">
+    <div class="story-title" style="max-width:1100px;margin:0 auto 14px auto;">照片连带 · 一路的风景</div>
+    <div class="strip-wrap">
+      <div class="strip">
+        <img class="lb" loading="lazy" src="./images/IMG_0274.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0312.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0313.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0321.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0323.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0324.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0329.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0350.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0357.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0370.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0383.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0398.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0449.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0458.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0469.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0542.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0556.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0576.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0620.JPG" alt="" />
+        <img class="lb" loading="lazy" src="./images/IMG_0640.JPG" alt="" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="timeline-title">爱情时间轴</div>
+    <div class="timeline" id="timeline">
+      <div class="timeline-line"><div class="progress-line" id="lineProgress"></div></div>
+
+      <div class="timeline-item left reveal" data-parallax="0.6">
+        <div class="content">
+          <div class="year">2005</div>
+          <div class="text">初见 —— 经朋友介绍，两人第一次见面，一切从这里开始。那天的对话并不复杂，却在彼此心里留下了清楚的印象。</div>
+          <img loading="lazy" src="./images/IMG_0312.JPG" alt="" />
+        </div>
+        <div class="dot"></div>
+      </div>
+
+      <div class="timeline-item right reveal" data-parallax="0.6">
+        <div class="dot"></div>
+        <div class="content">
+          <div class="year">2006</div>
+          <div class="text">成婚 —— 步入婚礼殿堂，从此你是我最重要的家人。那一年起，“我们”开始比“我”更重要。</div>
+          <img loading="lazy" src="./images/IMG_0556.JPG" alt="" />
+        </div>
+      </div>
+
+      <div class="timeline-item left reveal" data-parallax="0.6">
+        <div class="content">
+          <div class="year">2008</div>
+          <div class="text">迎来新成员 —— 家里多了一个小生命，日子开始变得热闹，家里开始有了“成长”的味道。</div>
+          <img loading="lazy" src="./images/IMG_0313.JPG" alt="" />
+        </div>
+        <div class="dot"></div>
+      </div>
+
+      <div class="timeline-item right reveal" data-parallax="0.6">
+        <div class="dot"></div>
+        <div class="content">
+          <div class="year">2019</div>
+          <div class="text">泽希来了 —— 家里突然多了个小的，哥哥的身份来得猝不及防，却也让家多了一种新的温柔。</div>
+          <img loading="lazy" src="./images/IMG_0449.JPG" alt="" />
+        </div>
+      </div>
+
+      <div class="timeline-item left reveal" data-parallax="0.6">
+        <div class="content">
+          <div class="year">2010s</div>
+          <div class="text">走遍山河 —— 一家四口背上行囊，把祖国的山水与古镇走了个遍。旅途里风景很多，但最重要的是同行的人。</div>
+          <img loading="lazy" src="./images/IMG_0274.JPG" alt="" />
+        </div>
+        <div class="dot"></div>
+      </div>
+
+      <div class="timeline-item right reveal" data-parallax="0.6">
+        <div class="dot"></div>
+        <div class="content">
+          <div class="year">2026</div>
+          <div class="text">二十年 —— 二十年，谢谢你们把家撑成了我们最安心的地方。过去是故事，现在是继续，未来是期待。</div>
+          <img loading="lazy" src="./images/IMG_0620.JPG" alt="" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="gallery-title reveal" id="galleryTitle">我们走过的地方</div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">全部</button>
+      <button class="filter-btn" data-filter="mountain">山水</button>
+      <button class="filter-btn" data-filter="town">古镇</button>
+      <button class="filter-btn" data-filter="family">家庭</button>
+    </div>
+    <div class="story-paragraph" style="max-width:980px;margin:0 auto 14px auto;">
+      这些年走过的地方很多：草原的风、夜晚的火、山路的回声、相机里不经意的一秒。
+      照片里没有刻意摆拍的姿势，但每一张都像是生活给的温柔回放。
+    </div>
+    <div class="photo-wall">
+      <div class="story-title" style="max-width:1100px;margin:6px auto 10px auto;">照片墙 · 全部记忆</div>
+      <div class="wall-wrap">
+        <div class="wall-grid">
+          <img class="lb" loading="lazy" src="./images/IMG_0274.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0312.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0313.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0321.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0323.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0324.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0329.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0350.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0357.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0370.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0383.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0398.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0449.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0458.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0469.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0542.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0556.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0576.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0620.JPG" alt="" />
+          <img class="lb" loading="lazy" src="./images/IMG_0640.JPG" alt="" />
+        </div>
+      </div>
+    </div>
+    <div class="empty-state" id="emptyState">暂无该分类照片</div>
+    <div class="masonry" id="masonry">
+      <!-- Gallery Items -->
+    </div>
+  </section>
+
+  <section class="travel-section">
+    <div class="story-title" style="max-width:980px;margin:0 auto 16px auto;">旅行足迹 · 记事小条</div>
+    <div class="travel-grid">
+      <div class="travel-line"><b>草原的风</b>：孩子在草地上跑，妈妈在镜头里笑，爸爸把照片里的稳重留在了背景里。</div>
+      <div class="travel-line"><b>射箭体验</b>：一家人的专注感很像对生活的态度，拉弓、对准、松手，动作很轻，但特别有力量。</div>
+      <div class="travel-line"><b>夜晚篝火</b>：火光映着笑脸，热闹是外表，安心才是内核。</div>
+      <div class="travel-line"><b>地标前合影</b>：把“我们到过这里”变成一张可被重复翻看的证据。</div>
+      <div class="travel-line"><b>不摆拍的自然</b>：最舒服的照片，往往不是最精致的姿势，而是最真实的那一秒。</div>
+    </div>
+  </section>
+
+  <section class="quotes">
+    <div class="story-title" style="max-width:980px;margin:0 auto 16px auto;">小语录 · 记得住的瞬间</div>
+    <div class="quote-grid">
+      <div class="quote-card">“我看过很多风景，但最想回到的，还是我们一家人一起出发的那个清晨。”<span>— 家的记忆</span></div>
+      <div class="quote-card">“你们一个慢、一个快，把日子拉成了刚刚好的节奏。”<span>— 生活的节奏</span></div>
+      <div class="quote-card">“如果一定要挑一件最值得的事，那就是——我们一直没有分开走。”<span>— 二十年的答案</span></div>
+    </div>
+  </section>
+
+  <section id="letter">
+    <div class="letter reveal" id="letterBox">
+      <p>亲爱的爸爸妈妈：</p>
+      <p>你们结婚那年，我还不存在。所以严格来说，我是这段婚姻的"阶段性成果"，泽希是"补充说明"。</p>
+      <p>爸爸话不多，但家从来没塌过。妈妈话很多，但家从来没冷场过。我和泽希就夹在这两种风格之间长大，感觉还行。</p>
+      <p>这些年跟你们出去旅行，爬过山，逛过古镇，走过很多地方。我注意到你们拍照从来不摆姿势，每次都是随手一拍，但翻出来总觉得还挺好看。也许是因为人对了，背景在哪都不重要。</p>
+      <p>泽希现在还小，不懂这些。但我替他说：谢谢你们把家里弄得这么稳，让我们两个都长得还不错。</p>
+      <p>二十年了，祝你们继续吵架，继续旅行，继续过日子。</p>
+      <div class="signature">你们的大儿子 杨晨<br/>2026<span class="heart"></span></div>
+    </div>
+    <div class="envelope" aria-hidden="true">
+      <div class="body"></div>
+      <div class="flap"></div>
+    </div>
+  </section>
+
+  <section class="ending" id="ending">
+    <canvas id="particles"></canvas>
+    <h2 id="endingText">愿往后余生，依然牵手同行</h2>
+    <svg id="heart-svg" viewBox="0 0 100 90">
+      <path id="heart-path" d="M50 80 L15 45 A20 20 0 1 1 50 25 A20 20 0 1 1 85 45 Z"></path>
+    </svg>
+    <div class="sign">杨晨 & 杨泽希 敬上 · 2026</div>
+  </section>
+
+  <div class="back-top" id="backTop">↑</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+  <script>
+    const IMG_BASE = "./images/";
+    const galleryData = [
+      { src: "IMG_0274.JPG", cat: "family", label: "地标旅行" },
+      { src: "IMG_0312.JPG", cat: "mountain", label: "牧场" },
+      { src: "IMG_0313.JPG", cat: "mountain", label: "牧场" },
+      { src: "IMG_0321.JPG", cat: "family", label: "射箭体验" },
+      { src: "IMG_0323.JPG", cat: "family", label: "射箭体验" },
+      { src: "IMG_0324.JPG", cat: "family", label: "射箭体验" },
+      { src: "IMG_0329.JPG", cat: "mountain", label: "草原" },
+      { src: "IMG_0350.JPG", cat: "mountain", label: "草原" },
+      { src: "IMG_0357.JPG", cat: "mountain", label: "草原" },
+      { src: "IMG_0370.JPG", cat: "family", label: "草原" },
+      { src: "IMG_0383.JPG", cat: "mountain", label: "草原" },
+      { src: "IMG_0398.JPG", cat: "mountain", label: "草原" },
+      { src: "IMG_0449.JPG", cat: "family", label: "草原" },
+      { src: "IMG_0458.JPG", cat: "mountain", label: "草原" },
+      { src: "IMG_0469.JPG", cat: "family", label: "篝火夜" },
+      { src: "IMG_0542.JPG", cat: "family", label: "草地合照" },
+      { src: "IMG_0556.JPG", cat: "family", label: "篝火夜" },
+      { src: "IMG_0576.JPG", cat: "family", label: "夜晚活动" },
+      { src: "IMG_0620.JPG", cat: "family", label: "草地合照" },
+      { src: "IMG_0640.JPG", cat: "family", label: "篝火夜" }
+    ];
+    const allImages = galleryData.map(d => IMG_BASE + d.src);
+
+    // Loader
+    const loader = document.getElementById('loader');
+    setTimeout(() => loader.classList.add('hidden'), 2000);
+
+    // Typing
+    const typingText = "杨同江 & 吉文静";
+    const typingEl = document.getElementById('typing');
+    let idx = 0;
+    const typeInterval = setInterval(() => {
+      typingEl.textContent += typingText[idx];
+      idx++;
+      if (idx >= typingText.length) clearInterval(typeInterval);
+    }, 120);
+
+    // Smooth scroll (fallback-safe)
+    let lenis = null;
+    if (window.Lenis) {
+      lenis = new Lenis({ smooth: true, duration: 1.1 });
+      function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+    }
+
+    // Scroll progress + hero parallax + back-to-top
+    const progress = document.getElementById('progress');
+    const backTop = document.getElementById('backTop');
+    const hero = document.getElementById('hero');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const sc = window.scrollY / h * 100;
+      progress.style.width = sc + "%";
+      backTop.classList.toggle('show', window.scrollY > 300);
+      const heroOffset = window.scrollY * 0.4;
+      hero.style.setProperty('--hero-offset', heroOffset + 'px');
+    });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Down arrow
+    document.getElementById('downArrow').addEventListener('click', () => {
+      document.getElementById('story').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Static hero (no tilt / magnetic interactions)
+
+    // Gallery render
+    const masonry = document.getElementById('masonry');
+    galleryData.forEach((item, i) => {
+      const div = document.createElement('div');
+      div.className = 'g-item reveal';
+      div.dataset.cat = item.cat;
+      div.style.transitionDelay = (i * 80) + 'ms';
+      div.innerHTML = `
+        <img class="lb" loading="lazy" src="${IMG_BASE + item.src}" alt="" />
+        <div class="overlay">${item.label}</div>
+      `;
+      masonry.appendChild(div);
+    });
+
+    // Filter
+    const emptyState = document.getElementById('emptyState');
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        let visibleCount = 0;
+        document.querySelectorAll('.g-item').forEach(item => {
+          const show = f === 'all' || item.dataset.cat === f;
+          item.classList.toggle('hidden', !show);
+          if (show) visibleCount++;
+        });
+        emptyState.classList.toggle('show', visibleCount === 0);
+      });
+    });
+
+    // Lightbox (subtle)
+    const lightbox = document.createElement('div');
+    lightbox.className = 'lightbox';
+    lightbox.innerHTML = `
+      <div class="lb-close" aria-label="close">×</div>
+      <div class="lb-btn lb-prev" aria-label="prev">←</div>
+      <img id="lbImg" alt="" />
+      <div class="lb-btn lb-next" aria-label="next">→</div>
+    `;
+    document.body.appendChild(lightbox);
+    const lbImg = document.getElementById('lbImg');
+    let lbIndex = 0;
+    function openLightbox(index) {
+      lbIndex = index;
+      lbImg.src = allImages[lbIndex];
+      lightbox.classList.add('open');
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+    }
+    function bindLightbox() {
+      document.querySelectorAll('.lb').forEach((img) => {
+        const file = img.src.split('/').pop();
+        const index = allImages.findIndex(u => u.endsWith(file));
+        if (index >= 0) {
+          img.addEventListener('click', () => openLightbox(index));
+        }
+      });
+    }
+    bindLightbox();
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target.classList.contains('lb-close')) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') showNext();
+      if (e.key === 'ArrowLeft') showPrev();
+    });
+    function showNext() {
+      lbIndex = (lbIndex + 1) % allImages.length;
+      lbImg.src = allImages[lbIndex];
+    }
+    function showPrev() {
+      lbIndex = (lbIndex - 1 + allImages.length) % allImages.length;
+      lbImg.src = allImages[lbIndex];
+    }
+    lightbox.querySelector('.lb-next').addEventListener('click', (e) => { e.stopPropagation(); showNext(); });
+    lightbox.querySelector('.lb-prev').addEventListener('click', (e) => { e.stopPropagation(); showPrev(); });
+
+    function runCounter(el) {
+      const target = parseInt(el.dataset.target, 10);
+      let start = 0;
+      const step = () => {
+        start += Math.ceil(target / 60);
+        if (start >= target) { el.textContent = target; return; }
+        el.textContent = start;
+        requestAnimationFrame(step);
+      };
+      step();
+    }
+
+    if ('IntersectionObserver' in window) {
+      // Intersection Observer
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+          }
+        });
+      }, { threshold: 0.2 });
+      document.querySelectorAll('.reveal, .g-item, .timeline-item, #endingText').forEach(el => observer.observe(el));
+
+      // Counter
+      const nums = document.querySelectorAll('.num');
+      const numObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            runCounter(entry.target);
+            numObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.6 });
+      nums.forEach(n => numObserver.observe(n));
+    } else {
+      // Fallback: show everything and run counters immediately
+      document.querySelectorAll('.reveal, .g-item, .timeline-item, #endingText').forEach(el => el.classList.add('show'));
+      document.querySelectorAll('.num').forEach(runCounter);
+    }
+
+    // Timeline line progress
+    const timeline = document.getElementById('timeline');
+    const lineProgress = document.getElementById('lineProgress');
+    window.addEventListener('scroll', () => {
+      const rect = timeline.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      const scrolled = Math.min(Math.max(-rect.top, 0), total);
+      const ratio = total > 0 ? scrolled / total : 0;
+      lineProgress.style.transform = `scaleY(${ratio})`;
+    });
+
+    // Parallax (timeline year)
+    const yearEls = document.querySelectorAll('.year');
+    window.addEventListener('scroll', () => {
+      yearEls.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const speed = 0.6;
+        const y = (window.innerHeight / 2 - rect.top) * (1 - speed) * 0.2;
+        el.style.transform = `translateY(${y.toFixed(2)}px)`;
+      });
+    });
+
+    // Gallery title letter spacing on show
+    const galleryTitle = document.getElementById('galleryTitle');
+    const titleObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) galleryTitle.classList.add('show');
+      });
+    }, { threshold: 0.5 });
+    titleObserver.observe(galleryTitle);
+
+    // Ending reveal
+    const ending = document.getElementById('ending');
+    const endingObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          ending.classList.add('show');
+          document.getElementById('endingText').classList.add('show');
+        }
+      });
+    }, { threshold: 0.4 });
+    endingObserver.observe(ending);
+
+    // Particles
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    function resize() {
+      canvas.width = ending.clientWidth;
+      canvas.height = ending.clientHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    const particles = Array.from({ length: 80 }).map(() => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 2 + 1,
+      c: Math.random() > 0.7 ? '#C9967A' : '#fff'
+    }));
+    let mouse = { x: -9999, y: -9999 };
+    canvas.addEventListener('mousemove', e => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+    canvas.addEventListener('mouseleave', () => mouse = { x: -9999, y: -9999 });
+    canvas.addEventListener('click', e => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      particles.forEach(p => {
+        const dx = p.x - mx; const dy = p.y - my;
+        const d = Math.sqrt(dx*dx + dy*dy) + 1;
+        p.vx += dx / d; p.vy += dy / d;
+      });
+    });
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        const dx = mouse.x - p.x; const dy = mouse.y - p.y;
+        const d = Math.sqrt(dx*dx + dy*dy);
+        if (d < 100) { p.vx += dx * 0.0005; p.vy += dy * 0.0005; }
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        ctx.beginPath(); ctx.fillStyle = p.c; ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
+
